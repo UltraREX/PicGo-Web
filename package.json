@@ -1,0 +1,25 @@
+{
+  "name": "picgo-web",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": "^22.12.0"
+  },
+  "scripts": {
+    "admin:init": "pnpm --filter @picgo-web/server run admin:init",
+    "dev": "pnpm --parallel --filter @picgo-web/server --filter @picgo-web/web run dev",
+    "start": "pnpm --filter @picgo-web/server start",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm --filter @picgo-web/server run test",
+    "check:docs": "node scripts/check-docs.mjs",
+    "check:browser": "node --experimental-sqlite scripts/check-browser.mjs",
+    "check:recovery": "node --experimental-sqlite scripts/check-recovery.mjs",
+    "smoke": "node --experimental-sqlite scripts/check-runtime.mjs",
+    "check": "pnpm check:docs && pnpm typecheck && pnpm test && pnpm build && pnpm smoke"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  }
+}

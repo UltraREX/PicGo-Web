@@ -1,0 +1,16 @@
+.git/
+.agents/
+.codex/
+.aws/
+Doc/
+data/
+backups/
+**/node_modules/
+.pnpm-store/
+**/dist/
+**/coverage/
+**/.env
+**/.env.*
+**/*.log
+**/*.db*
+**/*.sqlite*

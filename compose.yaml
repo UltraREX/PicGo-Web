@@ -1,0 +1,41 @@
+services:
+  picgo-web:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${PICGO_BIND_IP:-127.0.0.1}:18100:3000"
+    environment:
+      TZ: Asia/Shanghai
+      APP_ORIGIN: ${APP_ORIGIN:?set the HTTPS origin}
+      API_TOKEN: ${PICGO_API_TOKEN:?generate a random API token}
+      SESSION_SECRET: ${SESSION_SECRET:?generate an independent session secret}
+      MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB:-20}
+      MAX_UPLOAD_FILES: ${MAX_UPLOAD_FILES:-10}
+      MAX_UPLOAD_TEMP_MB: ${MAX_UPLOAD_TEMP_MB:-200}
+      MAX_UPLOAD_PIXELS: ${MAX_UPLOAD_PIXELS:-40000000}
+    volumes:
+      - ./data:/data
+    tmpfs:
+      - /tmp:size=256m
+    mem_limit: 512m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    labels:
+      homepage.group: "工具服务"
+      homepage.name: "PicGo Web"
+      homepage.icon: "mdi-image-multiple"
+      homepage.href: ${APP_ORIGIN:?set the HTTPS origin}
+      homepage.description: "图片上传与图床管理"
+      homepage.siteMonitor: ${PICGO_MONITOR_URL:-${APP_ORIGIN}/healthz}
